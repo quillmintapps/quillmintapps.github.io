@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostJob Guard · Hide ghost, reposted and promoted job listings</title>
+<meta name="description" content="A ghost score on every job listing on LinkedIn, Indeed, SEEK and InfoJobs. Hide reposted, promoted and stale jobs, block companies, and track your applications. Runs in your browser.">
+<meta name="theme-color" content="#040a09">
+<link rel="canonical" href="https://quillmintapps.github.io/ghostjob-guard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillmint">
+<meta property="og:title" content="GhostJob Guard · Hide ghost, reposted and promoted job listings">
+<meta property="og:description" content="A ghost score on every job listing on LinkedIn, Indeed, SEEK and InfoJobs. Hide reposted, promoted and stale jobs, block companies, and track your applications. Runs in your browser.">
+<meta property="og:url" content="https://quillmintapps.github.io/ghostjob-guard.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{if(localStorage.getItem('qm-accent')==='ink')document.documentElement.setAttribute('data-accent','ink')}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Quillmint home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="accesslens.html">AccessLens</a>
+      <a href="ghostjob-guard.html" aria-current="page">GhostJob Guard</a>
+      <a href="payqr.html">PayQR</a>
+      <a href="sololedger.html">SoloLedger</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <button type="button" class="theme-switch" id="theme-switch" aria-label="Switch colour theme"><span class="swatch mint" aria-hidden="true"></span><span class="swatch ink" aria-hidden="true"></span><span class="theme-name">Mint</span></button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <section class="hero compact">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span>Browser extension · LinkedIn · Indeed · SEEK · InfoJobs</span>
+      <h1>GhostJob Guard. <span class="shine">Stop applying to jobs that don't exist.</span></h1>
+      <p class="lead">Every listing gets a 👻 ghost score, so you can see at a glance which jobs are reposted, months old or buried under hundreds of applicants. Hide the junk with one switch and spend your time on real openings.</p>
+      <div class="ctas">
+        <a class="button primary big is-soon" href="#" aria-disabled="true"><span>Add to Chrome, free</span><small>coming soon</small></a>
+        <a class="button big is-soon" href="#" aria-disabled="true"><span>Add to Edge</span><small>coming soon</small></a>
+      </div>
+      <p class="note">Free plan included. Everything is worked out in your browser, and your job search is never uploaded.</p>
+    </div>
+    <div class="reveal">
+      <div class="card show-card">
+        <span class="kicker">The problem</span>
+        <div class="stats" style="margin:12px 0 0">
+          <div class="stat" style="padding:6px 0"><div class="num" data-count="86" data-suffix="%">0%</div><div class="label">of recent US job seekers say they've met a ghost job (ResumeBuilder, 2026)</div></div>
+          <div class="stat" style="padding:6px 0"><div class="num" data-count="27" data-suffix="%">0%</div><div class="label">of US LinkedIn listings look like ghost jobs in one 2026 analysis</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">Try it here</span><h2>Flip the switches.</h2><p>A sample search with eight jobs. Hover or tap a 👻 badge to see why it scored what it did, then hide the junk.</p></div>
+  <section class="card playground reveal" id="gj-playground">
+    <div class="toolbar">
+      <label class="switch"><input type="checkbox" data-rule="promoted"> Hide promoted</label>
+      <label class="switch"><input type="checkbox" data-rule="reposted"> Hide reposted <span class="pro">PRO</span></label>
+      <label class="switch"><input type="checkbox" data-rule="old"> Older than 30 days <span class="pro">PRO</span></label>
+      <label class="switch"><input type="checkbox" data-rule="ghost"> Ghost score 60+ <span class="pro">PRO</span></label>
+      <button class="button small" type="button" data-gj-reset>Reset</button>
+    </div>
+    <p class="muted" style="margin:0 0 12px;font-size:.92rem" aria-live="polite" data-gj-status></p>
+    <div class="gj-list"></div>
+  </section>
+
+  <div class="section-title reveal" id="score"><span class="kicker">No black box</span><h2>How the ghost score works.</h2><p>Points add up from warning signs, capped at 100. The badge always tells you which signs it found.</p></div>
+  <section class="card reveal" style="padding:8px 8px 4px">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Warning sign</th><th>Points</th></tr></thead>
+      <tbody>
+        <tr><td>Marked as reposted by the job site</td><td>+35</td></tr>
+        <tr><td>You've seen the same role from the same company before (each repeat)</td><td>+15, up to +30</td></tr>
+        <tr><td>Open 60 days or more / 30 days or more</td><td>+35 / +25</td></tr>
+        <tr><td>"Talent pool", "future opportunities" or other evergreen wording</td><td>+25</td></tr>
+        <tr><td>More than 100 applicants</td><td>+15</td></tr>
+        <tr><td>Promoted (paid placement)</td><td>+5</td></tr>
+        <tr><td>No salary shown</td><td>+5</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="padding:12px 12px 6px;margin:0;font-size:.92rem"><span class="ghost low">Low 0–29</span> <span class="ghost medium">Medium 30–59</span> <span class="ghost high">High 60+</span> &nbsp;A high score means "be careful", not "definitely fake".</p>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">What you get</span><h2>A calmer job hunt.</h2></div>
+  <section class="features">
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-9a7 7 0 0 1 14 0v9l-2.4-1.7L14.2 20 12 18.3 9.8 20l-2.4-1.7zM9.5 10.5h.01M14.5 10.5h.01"/></svg></span><h3>Ghost score on every job</h3><p>Works on LinkedIn, Indeed (US, UK, BR, MX and more), SEEK (AU, NZ) and InfoJobs (ES, BR).</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></span><h3>Hide the junk</h3><p>Promoted, applied and already-viewed jobs on Free. Reposted, stale, over-applied, no-salary and non-Easy-Apply jobs on Pro.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span><h3>Block companies and keywords</h3><p>Never see a company or words like "commission only" again. 3 companies on Free, unlimited on Pro.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>Application tracker</h3><p>Save jobs with one click and track where you applied. 15 on Free, unlimited with CSV export on Pro.</p></div>
+  </section>
+
+  <div class="section-title reveal" id="pricing"><span class="kicker">Pricing</span><h2>Pay for the hunt, not forever.</h2><p>Most job hunts last a few months. The Job Hunt Pass covers three of them with one payment, and never renews.</p></div>
+  <section class="prices">
+    <div class="card price reveal">
+      <h3>Free</h3><div class="amount"><span class="val">$0</span></div><div class="sub">forever</div>
+      <ul><li>Ghost score on every listing</li><li>Hide promoted, applied and viewed</li><li>Block 3 companies</li><li>Track 15 jobs</li><li class="no">Reposted, age, applicant and salary filters</li></ul>
+      <a class="button is-soon" href="#" aria-disabled="true"><span>Add to Chrome</span><small>coming soon</small></a>
+    </div>
+    <div class="card price best reveal" data-flag="Most popular">
+      <h3>Job Hunt Pass</h3><div class="amount"><span class="val">$9.99</span><small>once</small></div><div class="sub">3 months of Pro · never renews</div>
+      <ul><li>Everything in Pro for 3 months</li><li>One payment, no subscription to cancel</li><li>Drops back to Free by itself when it ends</li><li>Use on up to 3 devices</li></ul>
+      <a class="button primary is-soon" href="#" aria-disabled="true"><span>Get the Job Hunt Pass</span><small>coming soon</small></a>
+    </div>
+    <div class="card price reveal">
+      <h3>Pro monthly</h3><div class="amount"><span class="val">$4.99</span><small>/ month</small></div><div class="sub">cancel any time</div>
+      <ul><li>Hide reposted jobs</li><li>Age, applicant-count and salary filters</li><li>Easy-Apply only</li><li>Auto-hide by ghost score</li><li>Keyword blocking, unlimited blocks</li><li>Unlimited tracker with CSV export</li></ul>
+      <a class="button is-soon" href="#" aria-disabled="true"><span>Get Pro monthly</span><small>coming soon</small></a>
+    </div>
+  </section>
+  <p class="muted center reveal" style="margin-top:16px;font-size:.9rem">Prices in USD. Sales tax or VAT is added at checkout where it applies. 14-day money-back guarantee.</p>
+
+  <div class="section-title reveal"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
+  <div class="faq">
+    <details class="card reveal"><summary>Is my LinkedIn data sent anywhere?</summary><div class="answer"><p>No. GhostJob Guard reads the job cards on the page you're looking at and scores them inside your browser. Your filters, blocked companies and tracked jobs are stored in your browser only.</p></div></details>
+    <details class="card reveal"><summary>Is my LinkedIn account at risk?</summary><div class="answer"><p>GhostJob Guard never logs in, clicks, applies or sends anything for you. It only hides cards on the page you're viewing, like a content filter.</p></div></details>
+    <details class="card reveal"><summary>I installed it and nothing happens.</summary><div class="answer"><p>Refresh the job search tab once (F5). Tabs that were already open before you installed or updated the extension need one refresh.</p></div></details>
+    <details class="card reveal"><summary>What happens when my Job Hunt Pass ends?</summary><div class="answer"><p>Nothing is charged. The extension goes back to the free plan by itself, and your tracked jobs and settings stay. If you're still searching, you can buy another pass or go monthly.</p></div></details>
+    <details class="card reveal"><summary>A job site changed and the badges are gone.</summary><div class="answer"><p>Job sites change their pages now and then. Tell us at <a href="mailto:quillmint.support@gmail.com">quillmint.support@gmail.com</a>, with the site and country, and we'll ship a fix as fast as we can.</p></div></details>
+  </div>
+
+  <section class="final reveal">
+    <h2>Hunt smarter.</h2>
+    <p>See the ghosts before you apply.</p>
+    <div class="ctas"><a class="button primary big is-soon" href="#" aria-disabled="true"><span>Add to Chrome, free</span><small>coming soon</small></a><a class="button big" href="#pricing">See the Job Hunt Pass</a></div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+        <p class="muted" style="margin-top:12px;font-size:.92rem">Small tools that earn their keep. Everything runs on your own device.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        <li><a href="accesslens.html">AccessLens</a></li>
+        <li><a href="ghostjob-guard.html">GhostJob Guard</a></li>
+        <li><a href="payqr.html">PayQR</a></li>
+        <li><a href="sololedger.html">SoloLedger</a></li>
+      </ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="support.html">Support &amp; licence keys</a></li>
+        <li><a href="refunds.html">Refund policy</a></li>
+        <li><a href="support.html#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul></div>
+    </div>
+    <p class="small">© 2026 Quillmint. Online orders are processed by Dodo Payments, our reseller and Merchant of Record, which handles payment and sales tax. This website uses no cookies, analytics or trackers.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/demos.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoloLedger · Self-employed bookkeeping and tax set-aside spreadsheets</title>
+<meta name="description" content="Excel and Google Sheets workbooks for the self-employed in the US, UK, Australia, Spain and Brazil (MEI). Log income and expenses, and see exactly what to set aside for tax and when to file. No macros, buy once.">
+<meta name="theme-color" content="#040a09">
+<link rel="canonical" href="https://quillmintapps.github.io/sololedger.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillmint">
+<meta property="og:title" content="SoloLedger · Self-employed bookkeeping and tax set-aside spreadsheets">
+<meta property="og:description" content="Excel and Google Sheets workbooks for the self-employed in the US, UK, Australia, Spain and Brazil (MEI). Log income and expenses, and see exactly what to set aside for tax and when to file. No macros, buy once.">
+<meta property="og:url" content="https://quillmintapps.github.io/sololedger.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{if(localStorage.getItem('qm-accent')==='ink')document.documentElement.setAttribute('data-accent','ink')}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Quillmint home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="accesslens.html">AccessLens</a>
+      <a href="ghostjob-guard.html">GhostJob Guard</a>
+      <a href="payqr.html">PayQR</a>
+      <a href="sololedger.html" aria-current="page">SoloLedger</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <button type="button" class="theme-switch" id="theme-switch" aria-label="Switch colour theme"><span class="swatch mint" aria-hidden="true"></span><span class="swatch ink" aria-hidden="true"></span><span class="theme-name">Mint</span></button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <section class="hero compact">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span>Excel · Google Sheets · instant download</span>
+      <h1>SoloLedger. <span class="shine">Never be surprised by a tax bill again.</span></h1>
+      <p class="lead">Log what comes in and what goes out. SoloLedger works out your profit, your tax, how much of each payment to set aside, and your quarterly numbers and dates, using this year's official rates for your country.</p>
+      <div class="ctas">
+        <a class="button primary big is-soon" href="#" aria-disabled="true"><span>Buy on Etsy</span><small>coming soon</small></a>
+        <a class="button big is-soon" href="#" aria-disabled="true"><span>Buy on Gumroad</span><small>coming soon</small></a>
+      </div>
+      <p class="note">A one-time purchase per edition. No macros, no subscription, no account.</p>
+    </div>
+    <div class="reveal">
+      <div class="card show-card">
+        <span class="kicker">Five editions</span>
+        <ul class="checklist">
+          <li><span class="cc">US</span><strong>USA 2026</strong>: Schedule C, self-employment tax, QBI, 1040-ES dates</li>
+          <li><span class="cc">UK</span><strong>UK 2026/27</strong>: income tax, Class 4 NI, Making Tax Digital quarters</li>
+          <li><span class="cc">AU</span><strong>Australia FY26-27</strong>: BAS G1 / 1A / 1B, GST, income tax</li>
+          <li><span class="cc">ES</span><strong>España 2026</strong>: Modelo 303 y 130, retenciones, Renta</li>
+          <li><span class="cc">BR</span><strong>MEI 2026</strong>: limite de R$ 81 mil, DAS, DASN-SIMEI</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">Try it here</span><h2>Drag the slider.</h2><p>A taste of the US edition: the self-employment tax on a year's profit, worked out with the 2026 rules.</p></div>
+  <section class="card playground reveal" id="sl-playground">
+    <label class="field" style="font-size:1rem">Your profit this year (income minus business expenses): <strong data-sl="profit" style="color:var(--text)"></strong>
+      <input type="range" min="0" max="200000" step="500" value="60000" aria-label="Profit this year">
+    </label>
+    <div class="stats" style="margin-top:8px">
+      <div class="card stat"><div class="num" data-sl="tax">$0</div><div class="label">self-employment tax for the year</div></div>
+      <div class="card stat"><div class="num" data-sl="per">$0</div><div class="label">to set aside from every $1,000 you earn, for this tax alone</div></div>
+      <div class="card stat"><div class="num" data-sl="quarter">$0</div><div class="label">of it in each quarterly 1040-ES payment</div></div>
+    </div>
+    <div class="meter" style="margin-top:16px;height:10px"><span data-sl="bar" style="transition:width .25s"></span></div>
+    <p class="muted" style="font-size:.88rem;margin:12px 0 0">Self-employment tax only: 15.3% of 92.35% of profit, with Social Security capped at the 2026 wage base of $184,500. The full workbook adds federal income tax with the 2026 brackets, the QBI deduction, your state estimate and W-2 wages, then gives one "set aside" percentage. A planning tool, not tax advice.</p>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">What's inside</span><h2>Bookkeeping that answers the real question.</h2></div>
+  <section class="features">
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"/></svg></span><h3>Income and expenses</h3><p>1,000 rows each, with categories that match your country's tax form.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>"Set aside" number</h3><p>The percentage of every payment to put away, updated as you type.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg></span><h3>Quarterly numbers and dates</h3><p>1040-ES, MTD quarters, BAS, Modelo 303/130 or DAS, filled in for you.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>Dashboard</h3><p>Profit, tax and a month-by-month chart on one screen.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><h3>Catches mistakes</h3><p>Flags text in amount cells, missing dates and threshold warnings (VAT, GST, MEI limit).</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span><h3>No macros</h3><p>Plain formulas that work in Excel and Google Sheets. Nothing to enable, nothing hidden.</p></div>
+  </section>
+
+  <div class="section-title reveal" id="pricing"><span class="kicker">Pricing</span><h2>Buy once. Use all year.</h2></div>
+  <section class="prices editions">
+    <div class="card price reveal"><h3><span class="cc">US</span>USA 2026</h3><div class="amount"><span class="val">$19</span></div><div class="sub">one-time</div><ul><li>Schedule C profit and SE tax</li><li>QBI and 2026 federal brackets</li><li>State estimate, 1040-ES dates</li></ul><a class="button primary is-soon" href="#" aria-disabled="true"><span>Buy on Etsy</span><small>coming soon</small></a></div>
+    <div class="card price reveal"><h3><span class="cc">UK</span>UK 2026/27</h3><div class="amount"><span class="val">£17</span></div><div class="sub">one-time</div><ul><li>Income tax with the £100k taper</li><li>Class 4 NI, payments on account</li><li>MTD for Income Tax quarters</li></ul><a class="button primary is-soon" href="#" aria-disabled="true"><span>Buy on Etsy</span><small>coming soon</small></a></div>
+    <div class="card price reveal"><h3><span class="cc">AU</span>Australia FY26-27</h3><div class="amount"><span class="val">A$29</span></div><div class="sub">one-time</div><ul><li>BAS labels G1, 1A, 1B per quarter</li><li>GST threshold check</li><li>Income tax, LITO, Medicare</li></ul><a class="button primary is-soon" href="#" aria-disabled="true"><span>Buy on Etsy</span><small>coming soon</small></a></div>
+    <div class="card price reveal"><h3><span class="cc">ES</span>España 2026</h3><div class="amount"><span class="val">19 €</span></div><div class="sub">pago único</div><ul><li>Modelo 303 por trimestre</li><li>Modelo 130 acumulado</li><li>Estimación de la Renta</li></ul><a class="button primary is-soon" href="#" aria-disabled="true"><span>Comprar en Etsy</span><small>coming soon</small></a></div>
+    <div class="card price reveal"><h3><span class="cc">BR</span>MEI 2026</h3><div class="amount"><span class="val">R$ 49</span></div><div class="sub">pagamento único</div><ul><li>Controle do limite de R$ 81 mil</li><li>DAS por atividade</li><li>Números prontos da DASN-SIMEI</li></ul><a class="button primary is-soon" href="#" aria-disabled="true"><span>Comprar na Etsy</span><small>coming soon</small></a></div>
+  </section>
+  <p class="muted center reveal" style="margin-top:16px;font-size:.9rem">Sold as instant downloads on Etsy and Gumroad. A new edition comes out every tax year.</p>
+
+  <div class="section-title reveal"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
+  <div class="faq">
+    <details class="card reveal"><summary>Does it work in Google Sheets?</summary><div class="answer"><p>Yes. Upload the file to Google Drive and open it with Google Sheets, or use the "Make a copy" link included with your purchase.</p></div></details>
+    <details class="card reveal"><summary>Is this tax advice?</summary><div class="answer"><p>No. SoloLedger is a planning tool built on the official published rates for each tax year (sources are listed inside). Your situation may have details it doesn't cover, so check with a tax professional before you file.</p></div></details>
+    <details class="card reveal"><summary>What if the rules change during the year?</summary><div class="answer"><p>If an official rate changes during the tax year, we update the edition and you can download the new file from your purchase page at no cost.</p></div></details>
+    <details class="card reveal"><summary>Something looks wrong in my file.</summary><div class="answer"><p>Email <a href="mailto:quillmint.support@gmail.com">quillmint.support@gmail.com</a> with a screenshot. If we can't fix it, you get your money back.</p></div></details>
+  </div>
+
+  <section class="final reveal">
+    <h2>Know your number.</h2>
+    <p>Set aside the right amount, every time.</p>
+    <div class="ctas"><a class="button primary big is-soon" href="#" aria-disabled="true"><span>Buy on Etsy</span><small>coming soon</small></a><a class="button big is-soon" href="#" aria-disabled="true"><span>Buy on Gumroad</span><small>coming soon</small></a></div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+        <p class="muted" style="margin-top:12px;font-size:.92rem">Small tools that earn their keep. Everything runs on your own device.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        <li><a href="accesslens.html">AccessLens</a></li>
+        <li><a href="ghostjob-guard.html">GhostJob Guard</a></li>
+        <li><a href="payqr.html">PayQR</a></li>
+        <li><a href="sololedger.html">SoloLedger</a></li>
+      </ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="support.html">Support &amp; licence keys</a></li>
+        <li><a href="refunds.html">Refund policy</a></li>
+        <li><a href="support.html#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul></div>
+    </div>
+    <p class="small">© 2026 Quillmint. Online orders are processed by Dodo Payments, our reseller and Merchant of Record, which handles payment and sales tax. This website uses no cookies, analytics or trackers.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/demos.js"></script>
+</body>
+</html>

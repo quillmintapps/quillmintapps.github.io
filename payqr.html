@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayQR · Invoices and payment requests with Pix and SEPA QR codes</title>
+<meta name="description" content="Make invoices, quotes and payment requests with a Pix (Brazil) or SEPA bank-transfer QR code. Your client scans it in their bank app and pays, with no card fees. Works offline, and your data never leaves your device.">
+<meta name="theme-color" content="#040a09">
+<link rel="canonical" href="https://quillmintapps.github.io/payqr.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillmint">
+<meta property="og:title" content="PayQR · Invoices and payment requests with Pix and SEPA QR codes">
+<meta property="og:description" content="Make invoices, quotes and payment requests with a Pix (Brazil) or SEPA bank-transfer QR code. Your client scans it in their bank app and pays, with no card fees. Works offline, and your data never leaves your device.">
+<meta property="og:url" content="https://quillmintapps.github.io/payqr.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{if(localStorage.getItem('qm-accent')==='ink')document.documentElement.setAttribute('data-accent','ink')}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Quillmint home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="accesslens.html">AccessLens</a>
+      <a href="ghostjob-guard.html">GhostJob Guard</a>
+      <a href="payqr.html" aria-current="page">PayQR</a>
+      <a href="sololedger.html">SoloLedger</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <button type="button" class="theme-switch" id="theme-switch" aria-label="Switch colour theme"><span class="swatch mint" aria-hidden="true"></span><span class="swatch ink" aria-hidden="true"></span><span class="theme-name">Mint</span></button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <section class="hero compact">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span>Web app · works offline · phone and desktop</span>
+      <h1>PayQR. <span class="shine">Get paid by scan, not by chasing.</span></h1>
+      <p class="lead">Turn any invoice, quote or payment request into a scan-to-pay document. Your client points their bank app at the QR code, and the amount, your account details and the reference are filled in for them. No typos, no card fees.</p>
+      <div class="ctas">
+        <a class="button primary big is-soon" href="#" aria-disabled="true"><span>Open PayQR, free</span><small>coming soon</small></a>
+        <a class="button big" href="#pricing">See Pro</a>
+      </div>
+      <p class="note">Install it to your phone's home screen from the browser menu. No account, no upload: everything is saved on your device.</p>
+    </div>
+    <div class="reveal">
+      <div class="card show-card">
+        <span class="kicker">Which QR codes</span>
+        <ul class="checklist">
+          <li><strong>Pix</strong> (Brazil): the official BR Code, with copia-e-cola text for WhatsApp</li>
+          <li><strong>SEPA / EPC "GiroCode"</strong>: bank transfer QR for 36 European countries. Since Oct 2025, euro-area banks must offer instant transfers</li>
+          <li><strong>Any payment link</strong>: PayPal, Wise, Stripe or your own, as a QR</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">Try it here</span><h2>Type, and watch the invoice build.</h2><p>Change any field. The preview and its QR code update as you type, just like in the app.</p></div>
+  <section class="card playground reveal" id="pq-playground">
+    <div class="pg-grid">
+      <form autocomplete="off">
+        <div class="row2">
+          <label class="field">Your name<input name="from" value="Ana Lima Design" maxlength="40"></label>
+          <label class="field">Client<input name="client" value="Acme GmbH" maxlength="40"></label>
+        </div>
+        <label class="field">What for<input name="desc" value="Logo design · 3 rounds" maxlength="60"></label>
+        <div class="row2">
+          <label class="field">Amount<input name="amount" value="480" inputmode="decimal" maxlength="12"></label>
+          <label class="field">Currency<select name="currency"><option>EUR</option><option>BRL</option><option>USD</option><option>GBP</option></select></label>
+        </div>
+        <button class="button" type="button" data-pq-paid>Client paid? Mark it</button>
+      </form>
+      <div>
+        <div class="invoice">
+          <div class="row"><div><strong>INVOICE INV-0042</strong><br><span data-pq="from"></span> → <span data-pq="client"></span></div><span class="paid">✓ Paid</span></div>
+          <div class="row" style="margin-top:16px;align-items:flex-end">
+            <div><div style="color:#5b6b66" data-pq="desc"></div><div class="total" data-pq="total"></div><div style="color:#5b6b66;font-size:.75rem">Scan with your bank app to pay</div></div>
+            <div class="qr-slot" style="width:132px;height:132px"></div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:.85rem;margin:12px 0 0">This demo QR only contains the invoice text. In the app, you enter your Pix key or IBAN and it makes a real payment code.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">What you get</span><h2>Small business paperwork, done.</h2></div>
+  <section class="features">
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18v2M18 14h2"/></svg></span><h3>Scan-to-pay QR</h3><p>Pix, SEPA/EPC or any payment link, checked against the official formats.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg></span><h3>Invoices, quotes, receipts</h3><p>Print or save as PDF, copy the payment code for WhatsApp, or download the QR as an image.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v18H8zM11 18h2"/></svg></span><h3>Works offline</h3><p>Install it to your home screen and use it with no signal.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><h3>Private</h3><p>Your clients, bank details and invoices are stored only on your device.</p></div>
+  </section>
+
+  <div class="section-title reveal" id="pricing"><span class="kicker">Pricing</span><h2>Cheaper than one card fee.</h2></div>
+  <div class="center reveal">
+    <div class="billing" data-billing="pq-prices" role="group" aria-label="Billing period"><span class="pill"></span><button type="button" data-period="monthly">Monthly</button><button type="button" data-period="yearly">Yearly · save 40%</button></div>
+  </div>
+  <section class="prices" id="pq-prices">
+    <div class="card price reveal">
+      <h3>Free</h3><div class="amount"><span class="val">$0</span></div><div class="sub">forever</div>
+      <ul><li>Unlimited previews and QR codes</li><li>Save 3 documents a month</li><li>Pix, SEPA and payment-link QR codes</li><li class="no">Small "Made with PayQR" footer</li></ul>
+      <a class="button is-soon" href="#" aria-disabled="true"><span>Open PayQR</span><small>coming soon</small></a>
+    </div>
+    <div class="card price best reveal" data-flag="For freelancers">
+      <h3>Pro</h3><div class="amount"><span class="val" data-monthly="$4" data-yearly="$29">$4</span><small class="val" data-monthly="/ month" data-yearly="/ year">/ month</small></div>
+      <div class="sub"><span class="val" data-monthly="Cancel any time" data-yearly="Under $2.50 a month">Cancel any time</span></div>
+      <ul><li>Unlimited saved documents</li><li>Your logo on every document</li><li>Client book</li><li>CSV export for your accountant</li><li>No PayQR footer</li><li>Use on up to 3 devices</li></ul>
+      <span data-show="monthly"><a class="button primary is-soon" href="#" aria-disabled="true"><span>Get Pro monthly</span><small>coming soon</small></a></span>
+      <span data-show="yearly" hidden><a class="button primary is-soon" href="#" aria-disabled="true"><span>Get Pro yearly</span><small>coming soon</small></a></span>
+    </div>
+  </section>
+  <p class="muted center reveal" style="margin-top:16px;font-size:.9rem">Prices in USD. Sales tax or VAT is added at checkout where it applies. 14-day money-back guarantee.</p>
+
+  <div class="section-title reveal"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
+  <div class="faq">
+    <details class="card reveal"><summary>Does PayQR take a cut of my payments?</summary><div class="answer"><p>No. The money goes straight from your client's bank to yours. PayQR only makes the QR code; it never touches the payment.</p></div></details>
+    <details class="card reveal"><summary>Is it a certified e-invoicing system?</summary><div class="answer"><p>No. Some countries (for example Spain with VeriFactu, Italy, Portugal, and B2B e-invoicing in Belgium, Germany and France) require certified software for official tax invoices. PayQR shows a note for your country. Use it for payment requests, quotes, receipts, B2C and cross-border work, alongside your official invoicing where that's required.</p></div></details>
+    <details class="card reveal"><summary>Where is my data stored?</summary><div class="answer"><p>Only in your browser on your device. Use <strong>Backup</strong> in the app now and then: if you clear your browser data, your documents go with it.</p></div></details>
+    <details class="card reveal"><summary>Does the QR work with my client's bank?</summary><div class="answer"><p>Pix codes follow the Central Bank's BR Code standard, which Brazilian bank apps that offer Pix read. EPC (SEPA) codes are read by most banking apps in Germany, Austria, the Netherlands, Belgium, Finland and many more. If a bank app can't read it, the IBAN and reference are printed on the document too.</p></div></details>
+  </div>
+
+  <section class="final reveal">
+    <h2>Send it. Get paid.</h2>
+    <p>Free, in your browser, in under a minute.</p>
+    <div class="ctas"><a class="button primary big is-soon" href="#" aria-disabled="true"><span>Open PayQR, free</span><small>coming soon</small></a></div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+        <p class="muted" style="margin-top:12px;font-size:.92rem">Small tools that earn their keep. Everything runs on your own device.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        <li><a href="accesslens.html">AccessLens</a></li>
+        <li><a href="ghostjob-guard.html">GhostJob Guard</a></li>
+        <li><a href="payqr.html">PayQR</a></li>
+        <li><a href="sololedger.html">SoloLedger</a></li>
+      </ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="support.html">Support &amp; licence keys</a></li>
+        <li><a href="refunds.html">Refund policy</a></li>
+        <li><a href="support.html#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul></div>
+    </div>
+    <p class="small">© 2026 Quillmint. Online orders are processed by Dodo Payments, our reseller and Merchant of Record, which handles payment and sales tax. This website uses no cookies, analytics or trackers.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/qrcode.js"></script>
+<script src="assets/js/demos.js"></script>
+</body>
+</html>

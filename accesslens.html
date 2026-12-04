@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessLens · Accessibility checker with white-label reports</title>
+<meta name="description" content="Check any web page against WCAG 2.2, ADA and the European Accessibility Act in one click. Highlights every problem and turns it into a branded PDF report for your client.">
+<meta name="theme-color" content="#040a09">
+<link rel="canonical" href="https://quillmintapps.github.io/accesslens.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillmint">
+<meta property="og:title" content="AccessLens · Accessibility checker with white-label reports">
+<meta property="og:description" content="Check any web page against WCAG 2.2, ADA and the European Accessibility Act in one click. Highlights every problem and turns it into a branded PDF report for your client.">
+<meta property="og:url" content="https://quillmintapps.github.io/accesslens.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{if(localStorage.getItem('qm-accent')==='ink')document.documentElement.setAttribute('data-accent','ink')}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Quillmint home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="accesslens.html" aria-current="page">AccessLens</a>
+      <a href="ghostjob-guard.html">GhostJob Guard</a>
+      <a href="payqr.html">PayQR</a>
+      <a href="sololedger.html">SoloLedger</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <button type="button" class="theme-switch" id="theme-switch" aria-label="Switch colour theme"><span class="swatch mint" aria-hidden="true"></span><span class="swatch ink" aria-hidden="true"></span><span class="theme-name">Mint</span></button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <section class="hero compact">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span>Browser extension · Chrome · Edge · Brave</span>
+      <h1>AccessLens. <span class="shine">Find accessibility problems before a lawyer does.</span></h1>
+      <p class="lead">Check any page against WCAG 2.2 in one click. AccessLens shows each problem on the page, explains the fix, and turns the result into a white-label report your client will understand.</p>
+      <div class="ctas">
+        <a class="button primary big is-soon" href="#" aria-disabled="true"><span>Add to Chrome, free</span><small>coming soon</small></a>
+        <a class="button big is-soon" href="#" aria-disabled="true"><span>Add to Edge</span><small>coming soon</small></a>
+      </div>
+      <p class="note">Free forever for single-page scans. Runs entirely in your browser: pages you scan are never uploaded.</p>
+    </div>
+    <div class="reveal">
+      <div class="card show-card">
+        <span class="kicker">Why now</span>
+        <ul class="checklist">
+          <li>The European Accessibility Act has applied to online shops, banking and e-books since 28 June 2025</li>
+          <li>Thousands of ADA website lawsuits are filed in the US every year, most against small businesses</li>
+          <li>Agencies charge €500–2,000 for a small-site audit. AccessLens does the groundwork in seconds</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">Try it here</span><h2>Scan a sample page.</h2><p>This is a mock shop page with five common mistakes. Scan it, click a problem to find it, then apply the fixes.</p></div>
+  <section class="card playground reveal" id="al-playground">
+    <div class="toolbar">
+      <button class="button primary" type="button" data-al-scan><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4.2-4.2M8 11h6M11 8v6"/></svg> Scan this page</button>
+      <button class="button" type="button" data-al-fix>Apply fixes</button>
+      <button class="button small" type="button" data-al-reset>Reset</button>
+      <span class="muted" data-al-summary style="font-size:.9rem"></span>
+    </div>
+    <div class="meter" style="margin-bottom:16px"><span></span></div>
+    <div class="pg-grid">
+      <div class="mock-page" aria-label="Sample web page with accessibility problems">
+        <div class="scanline"></div>
+        <div class="m-nav"><span class="m-logo"></span><strong>Lumo Shop</strong><span style="margin-left:auto;font-size:.8rem;color:#666">Cart (2)</span></div>
+        <div class="m-hero">
+          <div>
+            <h4>Handmade lamps for calm evenings</h4>
+            <p class="m-faint" data-issue="contrast" style="margin:0 0 6px">Free delivery across the EU on orders over €60.</p>
+            <p style="margin:0;font-size:.85rem">See prices: <span class="m-link" data-issue="link" data-al-linktext>click here</span></p>
+          </div>
+          <div class="m-img" data-issue="img" style="display:grid;place-items:center;font-size:.75rem;color:#1b1b40;font-weight:700"><span data-al-alt></span></div>
+        </div>
+        <div class="m-form">
+          <div class="m-input" data-issue="input">your@email.com</div>
+          <div class="m-btn" data-issue="btn" style="width:auto;min-width:40px;padding:0 10px;font-size:.8rem" data-al-label>✉</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle class="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/><text class="ring-text" x="60" y="69" text-anchor="middle">–</text></svg>
+          <div><strong>Accessibility score</strong><br><span class="muted" style="font-size:.9rem">WCAG 2.2 level AA, weighted by severity</span></div>
+        </div>
+        <div class="al-issues" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title reveal"><span class="kicker">What you get</span><h2>From scan to signed-off.</h2></div>
+  <section class="features">
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"/></svg></span><h3>See it on the page</h3><p>Every problem is outlined right on the live page. Click an issue to jump to it.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><h3>Fixes in plain words</h3><p>Each issue says who it affects, which WCAG rule it breaks, and how to fix it.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10zM7.5 11h.01M10 7h.01M15 7.5h.01"/></svg></span><h3>White-label reports</h3><p>A PDF with your logo, colours and agency name, and no watermark. Pro.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>Bulk scan</h3><p>Paste up to 50 URLs and check a whole site in one go. Pro.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg></span><h3>EAA statement generator</h3><p>Fill in a short form to get the accessibility statement the European Accessibility Act asks for. Pro.</p></div>
+    <div class="card feature glow-card reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>Progress diff</h3><p>Re-scan after fixes and show your client exactly what improved. Pro.</p></div>
+  </section>
+
+  <div class="section-title reveal" id="pricing"><span class="kicker">Pricing</span><h2>Pays for itself on the first audit.</h2></div>
+  <div class="center reveal">
+    <div class="billing" data-billing="al-prices" role="group" aria-label="Billing period"><span class="pill"></span><button type="button" data-period="monthly">Monthly</button><button type="button" data-period="yearly">Yearly · save 31%</button></div>
+  </div>
+  <section class="prices" id="al-prices">
+    <div class="card price reveal">
+      <h3>Free</h3><div class="amount"><span class="val">$0</span></div><div class="sub">forever</div>
+      <ul><li>Unlimited single-page scans</li><li>Issues highlighted on the page</li><li>On-screen report with fixes</li><li>Last 3 scans kept</li><li class="no">Branded PDF, bulk scan, EAA statement</li></ul>
+      <a class="button is-soon" href="#" aria-disabled="true"><span>Add to Chrome</span><small>coming soon</small></a>
+    </div>
+    <div class="card price best reveal" data-flag="For freelancers & agencies">
+      <h3>Pro</h3><div class="amount"><span class="val" data-monthly="$12" data-yearly="$99">$12</span><small class="val" data-monthly="/ month" data-yearly="/ year">/ month</small></div>
+      <div class="sub"><span class="val" data-monthly="Cancel any time" data-yearly="That's $8.25 a month">Cancel any time</span></div>
+      <ul><li>Everything in Free</li><li>White-label PDF reports, no watermark</li><li>CSV and JSON export</li><li>Bulk scan of up to 50 URLs</li><li>EAA statement generator</li><li>Progress diff and 500-scan history</li><li>Use on up to 3 devices</li></ul>
+      <span data-show="monthly"><a class="button primary is-soon" href="#" aria-disabled="true"><span>Get Pro monthly</span><small>coming soon</small></a></span>
+      <span data-show="yearly" hidden><a class="button primary is-soon" href="#" aria-disabled="true"><span>Get Pro yearly</span><small>coming soon</small></a></span>
+    </div>
+  </section>
+  <p class="muted center reveal" style="margin-top:16px;font-size:.9rem">Prices in USD. Sales tax or VAT is added at checkout where it applies. 14-day money-back guarantee.</p>
+
+  <div class="section-title reveal"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
+  <div class="faq">
+    <details class="card reveal"><summary>Does a perfect score mean my site is legally compliant?</summary><div class="answer"><p>No, and no automated tool can promise that. Automated checks find a large share of common WCAG failures, but some things (like whether alt text actually describes the image) need a person to judge. AccessLens shows what it found, how to fix it, and what to check by hand.</p></div></details>
+    <details class="card reveal"><summary>Is it an "overlay" widget?</summary><div class="answer"><p>No. Overlays add a script to your site and claim to fix things automatically, and many of their users have been sued anyway. AccessLens is a checker: it finds the real problems so you can fix them in the code.</p></div></details>
+    <details class="card reveal"><summary>Are the pages I scan uploaded anywhere?</summary><div class="answer"><p>No. The scan runs inside your browser using the open-source axe-core engine. Nothing about the page is sent to us or anyone else.</p></div></details>
+    <details class="card reveal"><summary>Can I use one licence on my laptop and my desktop?</summary><div class="answer"><p>Yes. One licence works on up to 3 of your own devices. You can free a device any time from Settings → Deactivate on this device.</p></div></details>
+    <details class="card reveal"><summary>How do I cancel?</summary><div class="answer"><p>Use the "manage subscription" link in your receipt email. Pro keeps working until the end of the period you paid for. See the <a href="refunds.html">refund policy</a> for the 14-day guarantee.</p></div></details>
+  </div>
+
+  <section class="final reveal">
+    <h2>Scan your site.</h2>
+    <p>Free, in one click, without uploading anything.</p>
+    <div class="ctas"><a class="button primary big is-soon" href="#" aria-disabled="true"><span>Add to Chrome, free</span><small>coming soon</small></a><a class="button big" href="#pricing">See Pro</a></div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="qmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--lo)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#qmg)"/><path d="M16 5.5c5.2 3.7 7.4 9.4 0 21.2-7.4-11.8-5.2-17.5 0-21.2z" fill="var(--on-hi)" opacity=".92"/><path d="M16 13v9.5" stroke="url(#qmg)" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="11.6" r="1.8" fill="url(#qmg)"/></svg><span>Quillmint</span></a>
+        <p class="muted" style="margin-top:12px;font-size:.92rem">Small tools that earn their keep. Everything runs on your own device.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        <li><a href="accesslens.html">AccessLens</a></li>
+        <li><a href="ghostjob-guard.html">GhostJob Guard</a></li>
+        <li><a href="payqr.html">PayQR</a></li>
+        <li><a href="sololedger.html">SoloLedger</a></li>
+      </ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="support.html">Support &amp; licence keys</a></li>
+        <li><a href="refunds.html">Refund policy</a></li>
+        <li><a href="support.html#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul></div>
+    </div>
+    <p class="small">© 2026 Quillmint. Online orders are processed by Dodo Payments, our reseller and Merchant of Record, which handles payment and sales tax. This website uses no cookies, analytics or trackers.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/demos.js"></script>
+</body>
+</html>
